@@ -51,6 +51,11 @@ public class PlatformerController : MonoBehaviour
         }
     }
     
+    void OnTeleport()
+    {
+        rb.MovePosition(new Vector2(rb.position.x, rb.position.y + 5f));
+    }
+    
     void OnTriggerEnter2D()
     {
         onGround = true;
