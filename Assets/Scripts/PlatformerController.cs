@@ -6,6 +6,7 @@ public class PlatformerController : MonoBehaviour
     public float speed;
     public float jumpForce;
     private Rigidbody2D rb;
+    private bool dj;
     
     bool onGround = false;
     
@@ -34,7 +35,20 @@ public class PlatformerController : MonoBehaviour
     void OnJump()
     {
         if (onGround)
+        {
             rb.AddForce(new Vector2(0, jumpForce), ForceMode2D.Impulse);
+            dj = true;
+        }
+    }
+    
+    void OnDoubleJump()
+    {
+        if (dj)
+        {
+            dj = false;
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, (rb.linearVelocity.y > 0) ? rb.linearVelocity.y : 0);
+            rb.AddForce(new Vector2(0, jumpForce), ForceMode2D.Impulse);
+        }
     }
     
     void OnTriggerEnter2D()
