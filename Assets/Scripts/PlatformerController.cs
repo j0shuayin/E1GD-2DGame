@@ -9,6 +9,10 @@ public class PlatformerController : MonoBehaviour
     private bool dj;
     
     bool onGround = false;
+    bool isFacingRight = true;
+    
+    private Animator playerAnim;
+    private SpriteRenderer playerSR;
     
     public int coinsCollected = 0;
     
@@ -16,12 +20,15 @@ public class PlatformerController : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        playerAnim = GetComponent<Animator>();
+        playerSR = GetComponent<SpriteRenderer>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        playerAnim.SetBool("isRunning", rb.linearVelocity.x != 0);
+        playerAnim.SetBool("isGrounded", onGround);
     }
     
     void OnMove(InputValue value)
@@ -30,6 +37,16 @@ public class PlatformerController : MonoBehaviour
         Debug.Log(v);
         
         rb.linearVelocity = new Vector2(v.x * speed, rb.linearVelocity.y);
+        if (v.x < 0 && isFacingRight)
+        {
+            playerSR.flipX = true;
+            isFacingRight = false;
+        }
+        if (v.x > 0 && !isFacingRight)
+        {
+            playerSR.flipX = false;
+            isFacingRight = true;
+        }
     }
     
     void OnJump()
